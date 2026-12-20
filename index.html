@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Taller Navarro · Taller mecánico en Vilanova i la Geltrú</title>
+<meta name="description" content="Taller mecánico de confianza en Vilanova i la Geltrú. Revisiones, frenos, distribución, diagnóstico de averías y reparaciones para la ITV. 4,8 en Google con 63 reseñas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e63b2e'/%3E%3Cpath d='M40 14a10 10 0 0 0-9.4 13.4L15 43a4 4 0 0 0 6 6l15.6-15.6A10 10 0 0 0 50 24l-6 6-6-2-2-6 6-6a10 10 0 0 0-2-2z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --negro: #101317;
+    --grafito: #1a1f25;
+    --linea: rgba(255,255,255,.1);
+    --rojo: #e63b2e;
+    --rojo-osc: #c22c21;
+    --crema: #f4f1eb;
+    --texto: #262b31;
+    --suave: #5d6570;
+    --blanco: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Barlow', system-ui, sans-serif; color: var(--texto); background: var(--crema); line-height: 1.6; font-size: 17px; }
+  a { color: inherit; text-decoration: none; }
+  .envoltura { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3, .marca { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .01em; line-height: 1.02; }
+
+  /* Cabecera */
+  header { position: sticky; top: 0; z-index: 50; background: rgba(16,19,23,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
+  .cab { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .marca { display: flex; align-items: center; gap: 12px; color: var(--blanco); font-size: 1.45rem; font-weight: 800; }
+  .marca .ico-marca { width: 38px; height: 38px; border-radius: 9px; background: var(--rojo); display: grid; place-items: center; flex: none; }
+  .marca .ico-marca svg { width: 22px; height: 22px; }
+  .marca small { display: block; font-family: 'Barlow', sans-serif; font-size: .7rem; font-weight: 500; letter-spacing: .14em; color: #aab2bc; }
+  nav { display: flex; align-items: center; gap: 28px; }
+  nav a.enl { color: #cfd5dc; font-weight: 500; font-size: .95rem; }
+  nav a.enl:hover { color: var(--blanco); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--rojo); color: var(--blanco); font-weight: 600; padding: 13px 24px; border-radius: 8px; transition: background .2s, transform .2s; }
+  .btn:hover { background: var(--rojo-osc); transform: translateY(-1px); }
+  .btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .btn-linea { background: transparent; border: 2px solid rgba(255,255,255,.35); }
+  .btn-linea:hover { background: rgba(255,255,255,.08); border-color: var(--blanco); }
+  .btn-peq { padding: 10px 18px; font-size: .95rem; }
+  .btn { white-space: nowrap; }
+
+  /* Portada */
+  .portada { position: relative; overflow: hidden; background: var(--negro); color: var(--blanco); padding: 96px 0 110px; }
+  .portada::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 22px); }
+  .portada::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: repeating-linear-gradient(90deg, var(--rojo) 0 46px, var(--negro) 46px 60px); opacity: .9; }
+  .portada .envoltura { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .etiqueta { display: inline-flex; align-items: center; gap: 8px; background: rgba(230,59,46,.14); color: #ff8b81; border: 1px solid rgba(230,59,46,.35); padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600; letter-spacing: .04em; }
+  .portada h1 { font-size: clamp(2.8rem, 6.4vw, 5.2rem); font-weight: 800; margin: 22px 0 20px; }
+  .portada h1 em { font-style: normal; color: var(--rojo); }
+  .portada p.lead { font-size: 1.2rem; color: #c9d0d8; max-width: 540px; }
+  .acciones { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
+  .datos { display: flex; gap: 14px; margin-top: 42px; flex-wrap: wrap; }
+  .dato { background: rgba(255,255,255,.05); border: 1px solid var(--linea); border-radius: 12px; padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
+  .dato b { font-family: 'Barlow Condensed', sans-serif; font-size: 2.3rem; font-weight: 800; color: var(--blanco); line-height: 1; }
+  .dato span { font-size: .85rem; color: #aab2bc; line-height: 1.3; }
+  .dato span strong { display: block; color: #ffc94d; font-size: .95rem; letter-spacing: .06em; }
+  .ilustracion { position: relative; }
+  .ilustracion svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); }
+
+  /* Secciones */
+  section { padding: 92px 0; }
+  .cabeza { max-width: 640px; margin-bottom: 48px; }
+  .cabeza .sup { color: var(--rojo); font-weight: 600; letter-spacing: .16em; font-size: .82rem; text-transform: uppercase; }
+  .cabeza h2 { font-size: clamp(2.2rem, 4.4vw, 3.3rem); font-weight: 800; color: var(--negro); margin: 10px 0 14px; }
+  .cabeza p { color: var(--suave); font-size: 1.08rem; }
+
+  /* Por qué */
+  .valores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .valor { background: var(--blanco); border-radius: 14px; padding: 28px 24px; border-top: 4px solid var(--rojo); box-shadow: 0 10px 30px rgba(16,19,23,.06); }
+  .valor .num { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1rem; color: var(--rojo); letter-spacing: .1em; }
+  .valor h3 { font-size: 1.65rem; color: var(--negro); margin: 6px 0 10px; }
+  .valor p { color: var(--suave); font-size: .98rem; }
+
+  /* Sobre */
+  .sobre { background: var(--blanco); }
+  .sobre .envoltura { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .sobre p { color: #3d444d; margin-bottom: 16px; font-size: 1.08rem; }
+  .cita-grande { background: var(--negro); color: var(--blanco); border-radius: 18px; padding: 40px 38px; position: relative; }
+  .cita-grande::before { content: "“"; position: absolute; top: -18px; left: 28px; font-family: 'Barlow Condensed', sans-serif; font-size: 8rem; line-height: 1; color: var(--rojo); }
+  .cita-grande p { color: #e4e8ec; font-size: 1.28rem; line-height: 1.5; margin: 18px 0 18px; }
+  .cita-grande .autor { color: #ffc94d; font-weight: 600; font-size: .95rem; letter-spacing: .04em; }
+
+  /* Servicios */
+  .servicios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .serv { background: var(--blanco); border-radius: 14px; padding: 30px 26px; display: flex; flex-direction: column; gap: 12px; transition: transform .2s, box-shadow .2s; border: 1px solid rgba(16,19,23,.06); }
+  .serv:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(16,19,23,.1); }
+  .serv .ico { width: 52px; height: 52px; border-radius: 12px; background: #fdecea; display: grid; place-items: center; }
+  .serv .ico svg { width: 28px; height: 28px; fill: none; stroke: var(--rojo); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .serv h3 { font-size: 1.5rem; color: var(--negro); }
+  .serv p { color: var(--suave); font-size: .98rem; }
+
+  /* Reseñas */
+  .resenas-sec { background: var(--negro); color: var(--blanco); position: relative; }
+  .resenas-sec .cabeza h2 { color: var(--blanco); }
+  .resenas-sec .cabeza p { color: #aab2bc; }
+  .resumen { display: flex; align-items: center; gap: 22px; margin-bottom: 40px; flex-wrap: wrap; }
+  .resumen .gran { font-family: 'Barlow Condensed', sans-serif; font-size: 4.6rem; font-weight: 800; line-height: 1; }
+  .estrellas { color: #ffc94d; letter-spacing: .1em; font-size: 1.3rem; }
+  .resumen small { color: #aab2bc; display: block; }
+  .temas { display: flex; gap: 10px; flex-wrap: wrap; }
+  .temas span { border: 1px solid var(--linea); background: rgba(255,255,255,.04); padding: 6px 14px; border-radius: 999px; font-size: .9rem; color: #cfd5dc; }
+  .temas span b { color: var(--blanco); }
+  .resenas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .resena { background: var(--grafito); border: 1px solid var(--linea); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+  .resena p { color: #dfe4e9; font-size: 1rem; flex: 1; }
+  .resena .pie { display: flex; align-items: center; gap: 12px; }
+  .resena .ava { width: 40px; height: 40px; border-radius: 50%; background: var(--rojo); display: grid; place-items: center; font-weight: 700; color: var(--blanco); }
+  .resena .pie strong { display: block; font-size: .95rem; }
+  .resena .pie small { color: #8f98a3; }
+  .fuente { margin-top: 26px; color: #8f98a3; font-size: .9rem; }
+  .fuente a { color: #ff8b81; text-decoration: underline; }
+
+  /* Visítanos */
+  .visita .envoltura { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: stretch; }
+  .tarjeta { background: var(--blanco); border-radius: 18px; padding: 36px; box-shadow: 0 10px 30px rgba(16,19,23,.06); display: flex; flex-direction: column; gap: 22px; }
+  .fila { display: flex; gap: 16px; align-items: flex-start; }
+  .fila .i { width: 44px; height: 44px; border-radius: 10px; background: #fdecea; display: grid; place-items: center; flex: none; }
+  .fila .i svg { width: 22px; height: 22px; fill: var(--rojo); }
+  .fila h3 { font-size: 1.25rem; color: var(--negro); margin-bottom: 4px; }
+  .fila p, .fila a { color: #3d444d; }
+  .fila a:hover { color: var(--rojo); }
+  table.horario { border-collapse: collapse; width: 100%; max-width: 320px; }
+  table.horario td { padding: 5px 0; border-bottom: 1px dashed #e2ddd4; font-size: .98rem; }
+  table.horario td:last-child { text-align: right; font-weight: 600; color: var(--negro); }
+  table.horario tr.cerrado td:last-child { color: var(--suave); font-weight: 500; }
+  .mapa-caja { position: relative; border-radius: 18px; overflow: hidden; min-height: 420px; background: #dcd7ce; box-shadow: 0 10px 30px rgba(16,19,23,.08); }
+  .mapa-caja iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .mapa-botones { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .mapa-botones .btn { box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+  .mapa-botones .btn-blanco { background: var(--blanco); color: var(--negro); }
+  .mapa-botones .btn-blanco:hover { background: #f0f0f0; }
+
+  /* Llamada final */
+  .final { background: var(--rojo); color: var(--blanco); padding: 70px 0; text-align: center; position: relative; overflow: hidden; }
+  .final::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 22px); }
+  .final .envoltura { position: relative; }
+  .final h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; }
+  .final p { font-size: 1.15rem; margin: 10px 0 28px; color: #ffe3e0; }
+  .final .btn { background: var(--negro); font-size: 1.15rem; padding: 16px 30px; }
+  .final .btn:hover { background: #000; }
+
+  footer { background: var(--negro); color: #8f98a3; padding: 34px 0; font-size: .92rem; }
+  footer .envoltura { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a:hover { color: var(--blanco); }
+
+  /* Botón flotante */
+  .flotante { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 62px; height: 62px; border-radius: 50%; background: var(--rojo); display: grid; place-items: center; box-shadow: 0 12px 28px rgba(230,59,46,.45); animation: latido 2.6s infinite; }
+  .flotante svg { width: 28px; height: 28px; fill: var(--blanco); }
+  @keyframes latido { 0%, 100% { box-shadow: 0 12px 28px rgba(230,59,46,.45), 0 0 0 0 rgba(230,59,46,.5); } 50% { box-shadow: 0 12px 28px rgba(230,59,46,.45), 0 0 0 14px rgba(230,59,46,0); } }
+
+  @media (max-width: 980px) {
+    .portada .envoltura, .sobre .envoltura, .visita .envoltura { grid-template-columns: 1fr; }
+    .ilustracion { max-width: 460px; margin: 0 auto; }
+    .valores { grid-template-columns: repeat(2, 1fr); }
+    .servicios, .resenas { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 700px) {
+    body { font-size: 16px; }
+    nav a.enl { display: none; }
+    .marca { font-size: 1.2rem; }
+    .marca small { display: none; }
+    .marca { font-size: 1.1rem; gap: 10px; }
+    .marca .ico-marca { width: 34px; height: 34px; }
+    .cab .btn-peq { padding: 9px 13px; font-size: .88rem; gap: 7px; }
+    .envoltura { padding: 0 18px; }
+    .portada { padding: 64px 0 80px; }
+    section { padding: 68px 0; }
+    .valores, .servicios, .resenas { grid-template-columns: 1fr; }
+    .dato { flex: 1 1 100%; }
+    .acciones .btn { flex: 1 1 100%; justify-content: center; }
+    .tarjeta { padding: 26px; }
+    .mapa-caja { min-height: 360px; }
+    .cita-grande { padding: 34px 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="envoltura cab">
+    <a href="#" class="marca">
+      <span class="ico-marca"><svg viewBox="0 0 24 24" fill="#fff"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></span>
+      <span>Auto Taller Navarro<small>VILANOVA I LA GELTRÚ</small></span>
+    </a>
+    <nav>
+      <a class="enl" href="#servicios">Servicios</a>
+      <a class="enl" href="#opiniones">Opiniones</a>
+      <a class="enl" href="#visitanos">Dónde estamos</a>
+      <a class="btn btn-peq" href="tel:+34938937913"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>938 93 79 13</a>
+    </nav>
+  </div>
+</header>
+
+<section class="portada">
+  <div class="envoltura">
+    <div>
+      <span class="etiqueta">● Taller mecánico en Vilanova i la Geltrú</span>
+      <h1>Tu mecánico <em>de confianza</em>, de los de siempre</h1>
+      <p class="lead">Te decimos lo que tiene tu coche, lo que cuesta y lo arreglamos bien. Sin cambiar piezas que no hacen falta y a un precio justo.</p>
+      <div class="acciones">
+        <a class="btn" href="tel:+34938937913"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Llamar al taller</a>
+        <a class="btn btn-linea" href="https://www.google.com/maps/dir/?api=1&amp;destination=Auto%20Taller%20Navarro%2C%20Rambla%20Josep%20Tom%C3%A0s%20Ventosa%2C%2010%2C%2008800%20Vilanova%20i%20la%20Geltr%C3%BA" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="datos">
+        <div class="dato"><b>4,8</b><span><strong>★★★★★</strong>en Google · 63 reseñas</span></div>
+        <div class="dato"><b>L–J</b><span><strong>8:00 – 19:00</strong>Horario seguido</span></div>
+      </div>
+    </div>
+    <div class="ilustracion" aria-hidden="true">
+      <svg viewBox="0 0 460 380" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="230" cy="190" r="170" fill="#1a1f25" stroke="#2a313a" stroke-width="2"/>
+        <circle cx="230" cy="190" r="140" fill="none" stroke="#e63b2e" stroke-width="2" stroke-dasharray="4 10" opacity=".6"/>
+        <g transform="translate(345 88)">
+          <circle r="34" fill="#101317" stroke="#e63b2e" stroke-width="3"/>
+          <path d="M0-22v8M0 14v8M-22 0h8M14 0h8M-15.5-15.5l5.7 5.7M9.8 9.8l5.7 5.7M-15.5 15.5l5.7-5.7M9.8-9.8l5.7-5.7" stroke="#e63b2e" stroke-width="5" stroke-linecap="round"/>
+          <circle r="7" fill="#e63b2e"/>
+        </g>
+        <path d="M70 250h320" stroke="#2a313a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M92 236c0-14 6-24 18-28l44-12 34-34c8-8 18-12 30-12h70c14 0 26 6 34 16l26 32 40 8c14 3 22 14 22 28v2c0 6-4 10-10 10H102c-6 0-10-4-10-10z" fill="#e63b2e"/>
+        <path d="M200 170c6-6 12-8 20-8h56c10 0 18 4 24 12l18 22H176z" fill="#101317"/>
+        <path d="M244 162v34" stroke="#e63b2e" stroke-width="5"/>
+        <path d="M96 222h14M370 222h12" stroke="#ffc94d" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="152" cy="246" r="30" fill="#101317" stroke="#e8e8e8" stroke-width="5"/>
+        <circle cx="152" cy="246" r="11" fill="#e8e8e8"/>
+        <circle cx="328" cy="246" r="30" fill="#101317" stroke="#e8e8e8" stroke-width="5"/>
+        <circle cx="328" cy="246" r="11" fill="#e8e8e8"/>
+        <g transform="translate(118 96) rotate(-38)">
+          <rect x="-8" y="0" width="16" height="92" rx="7" fill="#e8e8e8"/>
+          <path d="M-20 -6a20 20 0 1 1 40 0l-10 8h-20z" fill="#e8e8e8"/>
+          <rect x="-6" y="-18" width="12" height="16" fill="#1a1f25"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="porque">
+  <div class="envoltura">
+    <div class="cabeza">
+      <span class="sup">Por qué nos eligen</span>
+      <h2>Lo que más repiten nuestros clientes</h2>
+      <p>No lo decimos nosotros: son las palabras que más aparecen en nuestras reseñas de Google.</p>
+    </div>
+    <div class="valores">
+      <div class="valor"><span class="num">01</span><h3>Confianza</h3><p>Clientes que nos traen sus coches año tras año y nos recomiendan a sus amigos.</p></div>
+      <div class="valor"><span class="num">02</span><h3>Precio justo</h3><p>Pagas lo que hace falta arreglar, ni un euro más, con presupuesto claro antes de empezar.</p></div>
+      <div class="valor"><span class="num">03</span><h3>Honestidad</h3><p>Si algo se arregla con un ajuste, no te cambiamos la pieza entera.</p></div>
+      <div class="valor"><span class="num">04</span><h3>Rapidez</h3><p>Diagnóstico certero desde el primer momento para que vuelvas a la carretera cuanto antes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sobre">
+  <div class="envoltura">
+    <div>
+      <div class="cabeza" style="margin-bottom:24px">
+        <span class="sup">El taller</span>
+        <h2>Mecánica bien hecha, como toda la vida</h2>
+      </div>
+      <p>Estamos en la Rambla Josep Tomàs Ventosa, en el centro de Vilanova. Un taller de barrio donde te atiende quien arregla tu coche y te explica las cosas claras.</p>
+      <p>Desde un cambio de aceite hasta una distribución, pasando por esas pequeñas averías que nadie quiere mirar: aquí se arreglan con cuidado y sin complicaciones.</p>
+      <div class="acciones"><a class="btn" href="tel:+34938937913"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Pide presupuesto</a></div>
+    </div>
+    <div class="cita-grande">
+      <p>Ver cómo trabaja es como siempre te imaginaste a un mecánico: pieza que saca, pieza que limpia y engrasa antes de volver a encajar.</p>
+      <span class="autor">— Cliente durante años · Reseña en Google</span>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="envoltura">
+    <div class="cabeza">
+      <span class="sup">Servicios</span>
+      <h2>Qué podemos hacer por tu coche</h2>
+      <p>Mecánica general para tu coche. Si no ves lo que necesitas, llámanos y te lo decimos al momento.</p>
+    </div>
+    <div class="servicios">
+      <div class="serv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2.5c-2.8 4.2-6 7.6-6 11.5a6 6 0 0 0 12 0c0-3.9-3.2-7.3-6-11.5z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg></div><h3>Revisiones y aceite</h3><p>Cambios de aceite y filtros, y revisiones periódicas para que tu coche dure muchos años.</p></div>
+      <div class="serv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div><h3>Frenos</h3><p>Revisamos los frenos, freno de mano incluido, y te decimos si hace falta cambiar algo o basta con ajustarlo.</p></div>
+      <div class="serv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div><h3>Preparación ITV</h3><p>Repasamos tu coche antes de la ITV y arreglamos lo que te hayan marcado para que pases sin sustos.</p></div>
+      <div class="serv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M7 8h10M7 16h10"/></svg></div><h3>Distribución y motor</h3><p>Cambios de distribución, poleas y reparaciones de motor hechas con calma y bien montadas.</p></div>
+      <div class="serv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/><path d="M8 4v16M16 4v16"/></svg></div><h3>Radiador y refrigeración</h3><p>Fugas, sobrecalentamiento o cambio de radiador, con presupuesto claro con la pieza incluida.</p></div>
+      <div class="serv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M11 8v3l2 2"/></svg></div><h3>Diagnóstico de averías</h3><p>Ruidos, pitidos, testigos encendidos o esas pequeñas averías que nadie quiere mirar. Encontramos el fallo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="resenas-sec" id="opiniones">
+  <div class="envoltura">
+    <div class="cabeza">
+      <span class="sup">Opiniones</span>
+      <h2>Lo que dicen de nosotros</h2>
+      <p>Reseñas reales de clientes en Google.</p>
+    </div>
+    <div class="resumen">
+      <div class="gran">4,8</div>
+      <div><div class="estrellas">★★★★★</div><small>63 reseñas en Google</small></div>
+      <div class="temas"><span>confianza <b>8</b></span><span>precio <b>7</b></span><span>eficaz <b>3</b></span><span>honesto <b>3</b></span><span>rapidez <b>2</b></span></div>
+    </div>
+    <div class="resenas">
+      <div class="resena"><div class="estrellas">★★★★★</div><p>“Tuve un problema al pasar la ITV con el freno de mano. En varios talleres me cobraban más de 200 euros por cambiar todo el freno. Lo llevé aquí y me dijo que solo era tensar: 30 euros y pasó la ITV.”</p><div class="pie"><span class="ava">Y</span><div><strong>Yolanda N.</strong><small>Reseña de Google</small></div></div></div>
+      <div class="resena"><div class="estrellas">★★★★★</div><p>“David supo de inmediato cuál era la avería. Recomiendo 100 % este taller por su eficacia, rapidez y honestidad.”</p><div class="pie"><span class="ava">M</span><div><strong>Manuela N.</strong><small>Reseña de Google</small></div></div></div>
+      <div class="resena"><div class="estrellas">★★★★★</div><p>“Eficacia, rapidez, precio justo y lo más importante: confianza y honradez. Totalmente recomendable.”</p><div class="pie"><span class="ava">J</span><div><strong>Jordi J.</strong><small>Reseña de Google</small></div></div></div>
+      <div class="resena"><div class="estrellas">★★★★★</div><p>“El dueño es muy profesional, se nota que le gusta lo que hace y es muy resolutivo.”</p><div class="pie"><span class="ava">L</span><div><strong>Lola C.</strong><small>Reseña de Google</small></div></div></div>
+      <div class="resena"><div class="estrellas">★★★★★</div><p>“Mecánico de confianza. Una persona sincera, con materiales de calidad y a buen precio.”</p><div class="pie"><span class="ava">S</span><div><strong>Sebo S.</strong><small>Reseña de Google</small></div></div></div>
+      <div class="resena"><div class="estrellas">★★★★★</div><p>“Muy buen mecánico, muy honesto y con un trato muy bueno. Lo recomiendo al 100 %.”</p><div class="pie"><span class="ava">A</span><div><strong>Anna F.</strong><small>Reseña de Google</small></div></div></div>
+    </div>
+    <p class="fuente">¿Ya nos conoces? <a href="https://www.google.com/maps/search/?api=1&amp;query=Auto%20Taller%20Navarro%20Vilanova%20i%20la%20Geltr%C3%BA" target="_blank" rel="noopener">Déjanos tu opinión en Google</a></p>
+  </div>
+</section>
+
+<section class="visita" id="visitanos">
+  <div class="envoltura">
+    <div class="tarjeta">
+      <div class="cabeza" style="margin-bottom:0">
+        <span class="sup">Visítanos</span>
+        <h2>En el centro de Vilanova</h2>
+      </div>
+      <div class="fila"><span class="i"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><div><h3>Dirección</h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Auto%20Taller%20Navarro%2C%20Rambla%20Josep%20Tom%C3%A0s%20Ventosa%2C%2010%2C%20Vilanova%20i%20la%20Geltr%C3%BA" target="_blank" rel="noopener">Rambla Josep Tomàs Ventosa, 10<br>08800 Vilanova i la Geltrú</a></div></div>
+      <div class="fila"><span class="i"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><div><h3>Teléfono</h3><a href="tel:+34938937913">938 93 79 13</a></div></div>
+      <div class="fila"><span class="i"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4V6h-2v7.2l5 3 1-1.7-4-2.1z"/></svg></span><div style="flex:1"><h3>Horario</h3>
+        <table class="horario">
+          <tr><td>Lunes</td><td>8:00 – 19:00</td></tr>
+          <tr><td>Martes</td><td>8:00 – 19:00</td></tr>
+          <tr><td>Miércoles</td><td>8:00 – 19:00</td></tr>
+          <tr><td>Jueves</td><td>8:00 – 19:00</td></tr>
+          <tr class="cerrado"><td>Viernes y sábado</td><td><a href="tel:+34938937913">Llámanos</a></td></tr>
+          <tr class="cerrado"><td>Domingo</td><td>Cerrado</td></tr>
+        </table>
+      </div></div>
+    </div>
+    <div class="mapa-caja">
+      <iframe src="https://maps.google.com/maps?q=Auto%20Taller%20Navarro%2C%20Rambla%20Josep%20Tom%C3%A0s%20Ventosa%2C%2010%2C%2008800%20Vilanova%20i%20la%20Geltr%C3%BA&amp;z=17&amp;hl=es&amp;output=embed" title="Mapa de Auto Taller Navarro en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="mapa-botones">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Auto%20Taller%20Navarro%2C%20Rambla%20Josep%20Tom%C3%A0s%20Ventosa%2C%2010%2C%2008800%20Vilanova%20i%20la%20Geltr%C3%BA" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn btn-blanco" href="https://www.google.com/maps/search/?api=1&amp;query=Auto%20Taller%20Navarro%20Vilanova%20i%20la%20Geltr%C3%BA" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="envoltura">
+    <h2>¿Tu coche hace algo raro?</h2>
+    <p>Llámanos, cuéntanos qué le pasa y te decimos cuándo puedes traerlo.</p>
+    <a class="btn" href="tel:+34938937913"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>938 93 79 13</a>
+  </div>
+</section>
+
+<footer>
+  <div class="envoltura">
+    <span>© 2026 Auto Taller Navarro · Rambla Josep Tomàs Ventosa, 10 · Vilanova i la Geltrú</span>
+    <a href="tel:+34938937913">938 93 79 13</a>
+  </div>
+</footer>
+
+<a class="flotante" href="tel:+34938937913" aria-label="Llamar al taller"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
+
+</body>
+</html>
